@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWM Recycling: Go Paperless & Streamline Maintenance</title>
+    <meta name="description" content="A tailored proposal for SWM Recycling to digitise maintenance, secure the PO process, and replace manual spreadsheets.">
+    <meta name="author" content="Emilio Lavia, BigChange">
+    <style>
+        :root {
+            --bc-energy-blue: #0072CE;
+            --bc-navy: #0A2240;
+            --bc-green: #28E289;
+            --bc-orange: #FF6B00;
+            --bc-light-grey: #F4F4F4;
+            --bc-charcoal: #282922;
+            --bc-white: #FFFFFF;
+            --spacing-1: 0.25rem;
+            --spacing-2: 0.5rem;
+            --spacing-4: 1rem;
+            --spacing-6: 1.5rem;
+            --spacing-8: 2rem;
+            --spacing-12: 3rem;
+            --spacing-16: 4rem;
+            --border-radius: 0.75rem;
+            --box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --transition-speed: 0.3s;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bc-white);
+            color: var(--bc-charcoal);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--spacing-6); }
+        section { padding: var(--spacing-16) 0; }
+        h1, h2, h3, h4 { color: var(--bc-navy); line-height: 1.2; margin-bottom: var(--spacing-4); }
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        a { color: var(--bc-energy-blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .section-title { text-align: center; margin-bottom: var(--spacing-12); }
+        .section-title .icon { color: var(--bc-energy-blue); width: 48px; height: 48px; margin: 0 auto var(--spacing-4); }
+        
+        #hero { background-color: var(--bc-navy); color: var(--bc-white); padding: var(--spacing-16) 0; text-align: center; }
+        #hero h1, #hero p { color: var(--bc-white); }
+        #hero h1 { font-size: 3rem; }
+        #hero .subhead { font-size: 1.25rem; max-width: 800px; margin: var(--spacing-4) auto var(--spacing-8); opacity: 0.9; }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: #000;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .cta-buttons { display: flex; justify-content: center; gap: var(--spacing-4); flex-wrap: wrap; margin-top: 2rem; }
+        .btn { display: inline-block; padding: 0.8rem 1.8rem; border-radius: var(--border-radius); font-weight: 700; text-decoration: none; transition: all var(--transition-speed); border: 2px solid transparent; cursor: pointer; font-size: 1rem; text-align: center; }
+        .btn-primary { background-color: var(--bc-green); border-color: var(--bc-green); color: var(--bc-navy); }
+        .btn-primary:hover { background-color: #21c476; text-decoration: none; color: var(--bc-navy); }
+        .btn-secondary { background-color: transparent; color: var(--bc-white); border-color: var(--bc-white); }
+        .btn-secondary:hover { background-color: var(--bc-white); color: var(--bc-navy); text-decoration: none; }
+        
+        .infographic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-12); align-items: start; }
+        .state-card { background-color: var(--bc-light-grey); padding: var(--spacing-8); border-radius: var(--border-radius); }
+        .state-card h3 { display: flex; align-items: center; gap: var(--spacing-4); }
+        .state-card ul { list-style: none; margin-top: var(--spacing-6); }
+        .state-card li { padding-left: 2rem; position: relative; margin-bottom: var(--spacing-4); }
+        .state-card li::before { content: ''; position: absolute; left: 0; top: 5px; width: 20px; height: 20px; border-radius: 50%; }
+        .state-card.current li::before { background-color: var(--bc-orange); }
+        .state-card.future li::before { background-color: var(--bc-green); }
+        
+        .meetings-grid { display: grid; grid-template-columns: 1fr; gap: var(--spacing-8); max-width: 800px; margin: 0 auto; }
+        .meeting-card { background-color: var(--bc-white); border: 1px solid #e5e7eb; border-radius: var(--border-radius); padding: var(--spacing-6); }
+        .meeting-number { background-color: var(--bc-light-grey); color: var(--bc-navy); font-weight: 700; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin-bottom: var(--spacing-4); }
+        .meeting-card h3 { font-size: 1.25rem; margin-bottom: var(--spacing-4); }
+        .meeting-card ul { margin-left: var(--spacing-4); margin-bottom: var(--spacing-6); }
+        .meeting-card li { margin-bottom: var(--spacing-2); font-size: 0.95rem; }
+        
+        .meddic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-6); }
+        .meddic-card { background-color: var(--bc-light-grey); padding: var(--spacing-6); border-radius: var(--border-radius); }
+        .meddic-card h4 { color: var(--bc-energy-blue); font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: var(--spacing-2); margin-bottom: var(--spacing-4); }
+        .meddic-card h4 .icon { width: 20px; height: 20px; }
+        .meddic-card p { font-size: 0.95rem; margin-bottom: var(--spacing-2); }
+        .meddic-card ul { list-style-position: inside; padding-left: var(--spacing-2); font-size: 0.95rem; }
+        .meddic-card li { margin-bottom: var(--spacing-2); }
+        
+        #next-steps { background-color: var(--bc-navy); color: var(--bc-white); padding: var(--spacing-12) 0 var(--spacing-16); text-align: center; }
+        .next-steps-card { background-color: var(--bc-white); color: var(--bc-charcoal); border-radius: var(--border-radius); padding: var(--spacing-8); max-width: 800px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-top: 6px solid var(--bc-energy-blue); text-align: left;}
+        .next-steps-card h3 { color: var(--bc-navy); font-size: 1.8rem; margin-bottom: var(--spacing-4); }
+        .next-steps-card p { font-size: 1.1rem; margin-bottom: var(--spacing-6); }
+        .next-steps-card .highlight-box { background-color: var(--bc-light-grey); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--bc-green); margin-bottom: 1.5rem;}
+        
+        .quote-table { width: 100%; border-collapse: collapse; margin-top: 1rem; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .quote-table th { background-color: var(--bc-navy); color: white; padding: 10px; text-align: left; }
+        .quote-table td { padding: 12px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+        .quote-table tr:last-child td { border-bottom: none; }
+        .quote-table .item-name { font-weight: bold; color: var(--bc-energy-blue); display: block; margin-bottom: 4px; }
+        .quote-table .item-desc { font-size: 0.85rem; color: #555; }
+        .quote-table .totals-row { background-color: var(--bc-light-grey); font-weight: bold; font-size: 1.1rem; }
+        .quote-table .totals-row td { border-top: 2px solid var(--bc-navy); }
+        
+        footer { background-color: var(--bc-navy); color: var(--bc-light-grey); padding: var(--spacing-8) 0; font-size: 0.9rem; }
+        
+        @media (max-width: 1024px) { .infographic-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } #hero h1 { font-size: 2.5rem; } section { padding: var(--spacing-12) 0; } .quote-table, .quote-table tbody, .quote-table tr, .quote-table td { display: block; width: 100%; } .quote-table thead { display: none; } .quote-table tr { margin-bottom: 15px; border: 1px solid #ddd; padding: 10px; } .quote-table td { border-bottom: none; padding: 5px 0; text-align: right; position: relative; } .quote-table td::before { content: attr(data-label); position: absolute; left: 0; font-weight: bold; text-transform: uppercase; font-size: 0.8rem; color: var(--bc-navy); } .quote-table .item-name, .quote-table .item-desc { text-align: right; } }
+    </style>
+</head>
+<body>
+<main>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="container">
+        <div style="display:flex;justify-content:center;align-items:center;margin-bottom:2rem;gap:1.5rem;">
+            <img src="https://static.wixstatic.com/media/b91571_115783243b84459fbb7dc41a49678aa9~mv2.png/v1/crop/x_0,y_23,w_1731,h_719/fill/w_446,h_180,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/SWM%2060.png" alt="SWM Recycling Logo" style="height:54px; background: white; padding: 4px; border-radius: 8px;">
+            <span style="color:rgba(255,255,255,0.5); font-size:1.5rem; font-weight:bold;">+</span>
+            <img src="https://i.postimg.cc/ydbgqXFm/Big-Change-White.png" alt="BigChange Logo" style="height:54px;">
+        </div>
+        <h1>SWM Recycling: Go Paperless, Secure Your POs, and Streamline Maintenance</h1>
+        <p class="subhead">A tailored proposal for Steve Palfreyman and the SWM Recycling team. Ditch the manual spreadsheets and risky PO approvals with an automated platform that connects your depots, enforces ISO compliance, and protects your bottom line.</p>
+        
+        <!-- Embedded Video -->
+        <div class="video-container">
+            <iframe src="https://drive.google.com/file/d/1xLgm7RwBxkOYkeZ7DqDoVhqMJM2Q2vO3/preview" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+        </div>
+        
+        <p style="font-size: 0.95rem; margin-bottom: 1.5rem; opacity: 0.8;">
+            <a href="https://drive.google.com/file/d/1xLgm7RwBxkOYkeZ7DqDoVhqMJM2Q2vO3/view?usp=sharing" target="_blank" style="color: var(--bc-green); text-decoration: underline;">Click here to view the video if it doesn't load above.</a>
+        </p>
+
+        <div class="cta-buttons">
+            <a href="#next-steps" class="btn btn-primary">View Pricing & Next Steps</a>
+            <a href="#business-case" class="btn btn-secondary">The Business Case</a>
+        </div>
+    </div>
+</section>
+
+<!-- MEETING RECAP -->
+<section id="meetings-recap" style="background-color:var(--bc-light-grey);">
+    <div class="container">
+        <div class="section-title">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+            <h2>Discovery & Goals</h2>
+            <p>A summary of our discussion regarding the engineering department, paperless compliance, and securing the internal PO process.</p>
+        </div>
+        <div class="meetings-grid">
+            <div class="meeting-card">
+                <span class="meeting-number">Meeting 1: Discovery & System Demo</span>
+                <h3>Replacing Antiquated Spreadsheets & Securing Financials</h3>
+                <p><strong>Attendees:</strong> Steve Palfreyman (SWM Recycling), Emilio Lavia & Roger Quinn (BigChange).</p>
+                <p style="margin-top:1rem;">As SWM transitions to "Fred" for operational waste management, the engineering and maintenance department needs a dedicated, paperless system. JobLogic quoted high due to unnecessary licensing. Key focus areas for BigChange:</p>
+                <ul style="margin-top:1rem;">
+                    <li><strong>Financial Exposure via POs:</strong> The current PO system generates a live purchase order number <em>before</em> the MD has approved the spend. This relies purely on honesty and leaves the business open to unauthorized capital expenditure.</li>
+                    <li><strong>The Spreadsheet Bottleneck:</strong> Depot managers request jobs via a shared spreadsheet. You only know about it if you manually check it. This causes delays in response times and lacks a clear audit trail.</li>
+                    <li><strong>Paper-Heavy Compliance:</strong> LOLER inspections, defect logs, and daily RAMS (Risk Assessments) are done on paper. It's slow and puts your ISO accreditations at risk during an audit.</li>
+                    <li><strong>Benefit-In-Kind Tracking:</strong> Engineers take vans home, and accountants demand strict proof of all journeys to ensure vehicles are used for work only. Logging this manually wastes hours of billable engineering time every month.</li>
+                    <li><strong>Unnecessary Software Costs:</strong> Joblogic want to charge you for full licenses just so a depot manager can log a breakdown.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CURRENT vs FUTURE -->
+<section id="current-future">
+    <div class="container">
+        <div class="section-title">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 22.5l-.648-1.938a2.25 2.25 0 01-1.473-1.473L12 18.75l1.938-.648a2.25 2.25 0 011.473-1.473L16.25 15l.648 1.938a2.25 2.25 0 011.473 1.473L20.25 18.75l-1.938.648a2.25 2.25 0 01-1.473 1.473z" />
+            </svg>
+            <h2>Current State vs. Future State</h2>
+            <p>Moving from manual spreadsheets and paper to a digitally secure, compliant operation.</p>
+        </div>
+        <div class="infographic-grid">
+            <div class="state-card current">
+                <h3>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:10px;flex-shrink:0;">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    Current state (Manual/Spreadsheets)
+                </h3>
+                <ul>
+                    <li><strong>Reactive Job Requests:</strong> Depot managers add tasks to a spreadsheet. You only know about them if you manually check the document.</li>
+                    <li><strong>Risky Financials:</strong> The PO system grants a live purchase order number before the MD has approved the spend, risking unauthorized purchases.</li>
+                    <li><strong>Paper Compliance:</strong> Engineers rely on paper for RAMS, defect logs, and LOLER inspections, making it incredibly slow to prove ISO compliance.</li>
+                    <li><strong>Accountant Headaches:</strong> Engineers manually write down journey times and start/end destinations at the end of the day to satisfy Benefit-in-Kind tax rules.</li>
+                    <li><strong>Paying for Non-Users:</strong> Joblogic want to charge you for full licenses just so a depot manager can log a breakdown.</li>
+                </ul>
+            </div>
+            <div class="state-card future">
+                <h3>
+                    <img src="https://i.postimg.cc/d00Kvcbm/Big-Change-Logo1.png" alt="BigChange Logo" style="height:40px;">
+                    Future state (BigChange)
+                </h3>
+                <ul>
+                    <li><strong>Free Booking Portal:</strong> Depot managers use a branded portal to request reactive maintenance. The job instantly pops into your schedule with an automated email alert.</li>
+                    <li><strong>Secure PO Workflows:</strong> Built-in rules (e.g., auto-approve under £2,000). <em>Crucially, the PO number does not generate until the MD actually approves it. Zero unauthorized spend.</em></li>
+                    <li><strong>100% Digital Compliance:</strong> Engineers are locked out of starting a job on their tablet until they complete a dynamic RAMS check. Every LOLER inspection and defect log is automatically stored for audit.</li>
+                    <li><strong>Automated BIK Reporting:</strong> Hardwired trackers log shift times, journeys, and jobs automatically. A clean Excel report auto-emails to the accountants every week, saving hours of manual data entry.</li>
+                    <li><strong>Barcode Asset Management:</strong> Engineers simply scan a barcode on a material handler or press, and the exact digital service sheet loads instantly on their tablet.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BUSINESS CASE -->
+<section id="business-case" style="background-color:var(--bc-white);">
+    <div class="container">
+        <div class="section-title">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <h2>The Business Case for SWM</h2>
+            <p>Moving from an antiquated process to a secure, efficient engineering department.</p>
+        </div>
+        <div class="meddic-grid">
+            <div class="meddic-card">
+                <h4>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V5.75A2.25 2.25 0 0018 3.5H6A2.25 2.25 0 003.75 5.75v12.5A2.25 2.25 0 006 20.25z" />
+                    </svg>
+                    A Fairer Commercial Model
+                </h4>
+                <p><strong>Stop paying for portal users:</strong> JobLogic wanted to charge you for licenses simply because your 5-6 depot managers needed to submit job requests. BigChange includes an unlimited Booking Portal for your internal customers, drastically reducing your Total Cost of Ownership (TCO) and boosting your ROI from day one.</p>
+            </div>
+            <div class="meddic-card">
+                <h4>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Mitigating Financial & Audit Risk
+                </h4>
+                <p><strong>Bulletproof ISO Compliance:</strong> BigChange acts as a digital safety net. An engineer cannot physically begin the job on their app until the site-specific Risk Assessment is completed. Plus, by ensuring POs cannot bypass MD approval, we immediately eliminate the risk of unauthorized spending.</p>
+            </div>
+            <div class="meddic-card">
+                <h4>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Getting Your Time Back
+                </h4>
+                <p><strong>You are not alone in the setup:</strong> We don't just hand you the software and say "good luck." We include 24 hours of 1-on-1 implementation time to help you build out your Sage 50 Integration, set up your barcode assets, and establish those crucial PO approval limits so you can reclaim hours of admin time every week.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEXT STEPS & QUOTATION -->
+<section id="next-steps">
+    <div class="container">
+        <div class="next-steps-card">
+            <h3>The Commercial Package & Next Steps</h3>
+            <p>Steve, as discussed, we know JobLogic was pushing expensive license models. To ensure we provide maximum value, I've structured a custom pricing package that specifically targets what you need, without charging you for things you don't.</p>
+            
+            <p>Here is exactly what I've built into the quote below:</p>
+            <ul style="margin-left: 2rem; margin-bottom: 1.5rem; font-size: 1.05rem;">
+                <li><strong>1 full back-office license</strong> for yourself to manage scheduling, assets, and reporting.</li>
+                <li><strong>5 custom-licenses</strong> for the back-office users (MD, HR, Transport & Logistics Manager, Accounts Payable, and Health & Safety Manager) that <em>only</em> access the system to generate and approve POs securely.</li>
+                <li><strong>2 field licenses</strong> with hardwired vehicle tracking for your engineers.</li>
+                <li><strong>1 free field license</strong> for your own tablet access when you go out on site.</li>
+                <li><strong>The Sage 50 Integration package</strong> to seamlessly sync all your approved POs and financials.</li>
+                <li><strong>The Premier Onboarding & Implementation package</strong>, which includes 24 hours of 1-on-1 time with our implementation specialists (like Roger) to build out the system, alongside ongoing 24/7 support.</li>
+            </ul>
+
+            <div class="highlight-box" style="background-color: transparent; padding: 0; border: none;">
+                <h4 style="color: var(--bc-navy); margin-bottom: 0.5rem; font-size: 1.3rem;">Service Contract Breakdown:</h4>
+                <table class="quote-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Qty</th>
+                            <th scope="col">Product Description</th>
+                            <th scope="col">Unit Price</th>
+                            <th scope="col">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Qty">1</td>
+                            <td data-label="Product Description">
+                                <span class="item-name">BCA/JobWatchBU</span>
+                                <span class="item-desc">JobWatch Software - Back Office Web User</span>
+                            </td>
+                            <td data-label="Unit Price">£79.95 / month</td>
+                            <td data-label="Total">£79.95 / month</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Qty">5</td>
+                            <td data-label="Product Description">
+                                <span class="item-name">JobwatchBU/PO</span>
+                                <span class="item-desc">Custom license type for users accessing only CRM with ability to create POs</span>
+                            </td>
+                            <td data-label="Unit Price">£34.95 / month</td>
+                            <td data-label="Total">£174.75 / month</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Qty">2</td>
+                            <td data-label="Product Description">
+                                <span class="item-name">BCA/JobWatchHT/CSS</span>
+                                <span class="item-desc">JobWatch Software and Mobile App Licence with Hard-Wired Vehicle Tracking</span>
+                            </td>
+                            <td data-label="Unit Price">£79.95 / month</td>
+                            <td data-label="Total">£159.90 / month</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Qty">1</td>
+                            <td data-label="Product Description">
+                                <span class="item-name">BCA/JobWatchHT/CSS (Free Field License)</span>
+                                <span class="item-desc">JobWatch Software and Mobile App Licence with Hard-Wired Vehicle Tracking</span>
+                            </td>
+                            <td data-label="Unit Price">£0.00 / month</td>
+                            <td data-label="Total">£0.00 / month</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Qty">1</td>
+                            <td data-label="Product Description">
+                                <span class="item-name">BCA/SAGE50ADV</span>
+                                <span class="item-desc">Sage 50 Link - including setup and support from BigChange.</span>
+                            </td>
+                            <td data-label="Unit Price">£125.00 / month</td>
+                            <td data-label="Total">£125.00 / month</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Qty">1</td>
+                            <td data-label="Product Description">
+                                <span class="item-name">BCA/CSer/Premier Package</span>
+                                <span class="item-desc">New Customer - Customer Service Premier Package.</span>
+                            </td>
+                            <td data-label="Unit Price">£133.00 / month</td>
+                            <td data-label="Total">£133.00 / month</td>
+                        </tr>
+                        <tr class="totals-row">
+                            <td colspan="3" style="text-align: right; padding-right: 20px;">Monthly subtotal (exc. VAT):</td>
+                            <td data-label="Monthly Total">£672.60 / month</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; margin-bottom: 2rem;">
+                <a href="https://landing.bigchange.com/W0mwNUnurY" target="_blank" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem; box-shadow: 0 4px 15px rgba(40, 226, 137, 0.4);">View Formal Quotation Document</a>
+            </div>
+
+            <p><strong>What happens next:</strong></p>
+            <p><strong>1. Review with the Team</strong> — Present this proposal and the recorded demonstration to your senior management team. They'll appreciate the focus on ISO compliance, BIK reporting, and securing the PO process.</p>
+            <p><strong>2. In-Person Demonstration</strong> — Once the team is ready, we will travel down to your offices in South Devon for a full, in-person presentation for the wider group.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container" style="text-align:center;">
+        <h3 style="color:var(--bc-light-grey);margin-bottom:1rem;">Ready to digitize SWM's maintenance division?</h3>
+        <p style="font-size:1.1rem;margin-bottom:1.5rem;">Let's leave the spreadsheets and paper trails behind, and run an engineering department that is fully compliant, secure, and automated.</p>
+        <p style="opacity:0.7;">This proposal has been built specifically for Steve Palfreyman and SWM Recycling.</p>
+        <p style="opacity:0.7;margin-top:1rem;">&copy; 2026 BigChange. All rights reserved.</p>
+    </div>
+</footer>
+
+</main>
+</body>
+</html>
